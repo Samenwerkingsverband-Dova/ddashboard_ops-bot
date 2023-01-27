@@ -55,7 +55,7 @@ tile38_result = asyncio.run(tile38.get_vehicles())
 counts = count_vehicles_per_operator_tile38(vehicle_ids=tile38_result)
 number_of_finished_trips = db.get_trips(yesterday)
 active_feeds = db.get_feeds_that_should_be_active()
-missing_data = get_missing_feeds_from_import(tile38_result, active_feeds)
+missing_data = get_missing_feeds_from_import(counts, active_feeds)
 
 result = ""
 result += "* Dagelijkse rapportage {} * \n\n".format(report_time.strftime("%d-%m-%Y %H:%M"))
@@ -71,6 +71,6 @@ result += write_out_stats_tile38(counts) + "\n\n"
 result += "Aantal verhuringen {}:".format(yesterday.strftime("%d-%m-%Y")) + "\n"
 result += write_out_rentals(number_of_finished_trips)
 
-telegram.send_telegram_msg(result, -716168993)
+#telegram.send_telegram_msg(result, -716168993)
 
 print(result)
